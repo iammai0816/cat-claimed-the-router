@@ -9,13 +9,20 @@ ENTRY = (
 )
 
 
-def main() -> None:
+MAX_CHARS = 200
+
+
+def validate(entry: str) -> None:
     # Gate: UTF-8 text, 1-200 characters, not only white space.
-    assert 1 <= len(ENTRY) <= 200
-    assert ENTRY.strip()
+    assert 1 <= len(entry) <= MAX_CHARS
+    assert entry.strip()
+
+
+def main() -> None:
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+        handle.write(ENTRY.encode("utf-8").decode("utf-8"))
 
 
 if __name__ == "__main__":
